@@ -15,7 +15,7 @@
 
 /* Bump this whenever you ship an update. The activate step deletes every
    cache that does not match, so users never get a stale mix of versions. */
-var CACHE_VERSION = "v4";
+var CACHE_VERSION = "v5";
 var CACHE_NAME = "kaif-portfolio-" + CACHE_VERSION;
 
 /* The small files needed to render the page with no connection. */
@@ -78,6 +78,8 @@ self.addEventListener("fetch", function (event) {
   }
   if (url.origin !== self.location.origin) return;
 
+  var path = url.pathname;
+
   /* HTML page navigations: fetch from the network first so a normal refresh
      always picks up an updated index.html when online. When offline, fall back
      to the cached shell so the app still opens instead of showing an error. */
@@ -100,7 +102,27 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* All other same-origin GETs (CSS, JS, images, icons): cache-first, then
+  /* CSS and JavaScript: network-first so a normal refresh always gets the
+     latest version when online. Falls back to cache when offline so the app
+     keeps working without a connection. */
+  if (path.endsWith(".css") || path.endsWith(".js")) {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        if (response && response.status === 200 && response.type === "basic") {
+          var copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(request, copy);
+          });
+        }
+        return response;
+      }).catch(function () {
+        return caches.match(request) || Response.error();
+      })
+    );
+    return;
+  }
+
+  /* All other same-origin GETs (images, icons): cache-first, then
      network, then cache the result. Preserves fast repeat visits and offline. */
   event.respondWith(
     caches.match(request).then(function (cached) {
