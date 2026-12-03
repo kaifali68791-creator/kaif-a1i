@@ -74,10 +74,33 @@
       </div>
     </div>
 
-    <div class="hero-photo">
-      <!-- Real photo: assets/profile.png (718x794). Square crop is handled by
-           CSS object-fit, so the photo is never stretched or distorted. -->
-      <img src="faikkk.png" alt="Profile photo of Kaif" width="718" height="794">
+    <div class="hero-photo-cutout">
+      <img src="kaifkaif.png" alt="Profile photo of Kaif" width="842" height="1113" fetchpriority="high" decoding="async">
+      <div class="photo-rim" aria-hidden="true"></div>
+      <div class="photo-shine" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-secret-card" aria-hidden="false">
+      <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to reveal identity">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <svg class="secret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <h2 class="secret-title">UNKNOWN DEVELOPER</h2>
+            <p class="secret-label">IDENTITY // KAIF</p>
+            <p class="secret-hint">Hover to reveal</p>
+          </div>
+          <div class="flip-card-back">
+            <h2 class="secret-title">BEHIND THE DEVELOPER</h2>
+            <p class="secret-bio">I'm Kaif — a student exploring AI-assisted development and building real-world projects.</p>
+            <ul class="secret-details">
+              <li>Creative Mind</li>
+              <li>AI-Assisted Builder</li>
+              <li>Always Learning</li>
+            </ul>
+            <p class="secret-closing">Curiosity is my superpower.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -86,15 +109,75 @@
   <div class="container">
     <h2 class="section-title">About Me</h2>
 
-    <div class="card about-card">
-      <p>
-        I am a Computer Engineering student interested in web development
-        and app development. I enjoy building practical projects and learning
-        new technologies with the help of modern development tools and AI.
-        I have already built multiple apps and a website, and I am
-        continuously improving my development skills through hands-on
-        projects.
-      </p>
+    <div class="desktop-only">
+      <div class="grid grid-3">
+        <div class="about-secret-card">
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to reveal about me">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <svg class="secret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>
+                <h2 class="secret-title">WHO AM I?</h2>
+                <p class="secret-label">Get to know me</p>
+              </div>
+              <div class="flip-card-back">
+                <h2 class="secret-title">Who am I?</h2>
+                <p class="secret-bio">My name is Kaif. I am a Diploma Computer Engineering (CME) student interested in web and app development. I use AI tools to help me build projects, understand problems, improve designs, and turn ideas into working applications. I am still learning and improving my technical skills, and I enjoy exploring new technologies and creating useful digital projects.</p>
+                <p class="secret-closing">Building step by step, every day.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-secret-card">
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to reveal my journey">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <svg class="secret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4l-7 7-7-7"/></svg>
+                <h2 class="secret-title">MY JOURNEY</h2>
+                <p class="secret-label">Learning. Building. Improving.</p>
+              </div>
+              <div class="flip-card-back">
+                <h2 class="secret-title">My Journey</h2>
+                <p class="secret-bio">My journey started with a curiosity about computers and technology. I began exploring web development and app development, gradually learning to work with HTML, CSS, JavaScript, GitHub, and AI-assisted development tools. Over time, I moved from learning theory to building practical projects, including Slingshot, MediTrack, and other personal development projects. I continue learning, experimenting, solving problems, and improving the quality of what I build.</p>
+                <p class="secret-closing">Growing through every project.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-secret-card">
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to reveal my toolkit">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <svg class="secret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <h2 class="secret-title">MY TOOLKIT</h2>
+                <p class="secret-label">Tools I explore</p>
+              </div>
+              <div class="flip-card-back">
+                <h2 class="secret-title">My Toolkit</h2>
+                <p class="secret-bio"><strong>AI &amp; Development Assistance:</strong> ChatGPT, Cline, Google Antigravity and other AI tools.</p>
+                <p class="secret-bio"><strong>Development &amp; Version Control:</strong> VS Code, GitHub.</p>
+                <p class="secret-bio"><strong>Design &amp; Creativity:</strong> Canva.</p>
+                <p class="secret-bio"><strong>Productivity &amp; Presentation:</strong> Microsoft PowerPoint and other productivity tools.</p>
+                <p class="secret-closing">And more tools as I continue exploring and learning...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-only">
+      <div class="card about-card">
+        <p>
+          I am a Computer Engineering student interested in web development
+          and app development. I enjoy building practical projects and learning
+          new technologies with the help of modern development tools and AI.
+          I have already built multiple apps and a website, and I am
+          continuously improving my development skills through hands-on
+          projects.
+        </p>
+      </div>
     </div>
   </div>
 </section>
@@ -104,16 +187,61 @@
   <div class="container">
     <h2 class="section-title">Education</h2>
 
-    <div class="grid grid-2">
+    <div class="desktop-only">
+      <div class="grid grid-2">
+        <div class="edu-secret-card">
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to reveal current education">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="assets/logos/audisankara-logo.png" alt="Audisankara College of Engineering and Technology logo" class="edu-logo" loading="lazy">
+                <p class="card-tag">Currently Pursuing</p>
+                <h2 class="secret-title">Diploma — Computer Engineering</h2>
+              </div>
+              <div class="flip-card-back">
+                <h2 class="secret-title">Current Education</h2>
+                <p class="secret-bio"><strong>College:</strong> Audisankara College of Engineering and Technology (Autonomous)</p>
+                <p class="secret-bio"><strong>Course:</strong> Diploma in Computer Engineering</p>
+                <p class="secret-bio"><strong>Branch:</strong> CME (Computer Engineering)</p>
+                <p class="secret-bio"><strong>Current Semester:</strong> 4th Semester</p>
+                <p class="secret-bio"><strong>Status:</strong> Currently Pursuing</p>
+                <p class="secret-closing">Building my technical foundation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <article class="card">
-        <img src="assets/logos/audisankara-logo.png" alt="Audisankara College of Engineering and Technology logo" class="edu-logo" loading="lazy">
-        <p class="card-tag">Currently Pursuing</p>
-        <h3>Diploma (Polytechnic) &mdash; Computer Engineering</h3>
-        <p class="card-meta">Audisankara College of Engineering and Technology (Autonomous)</p>
-        <p class="card-desc">Branch: CME (Computer Engineering)</p>
-      </article>
+        <div class="edu-secret-card">
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to reveal 10th education">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <svg class="secret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3V7a4 4 0 0 1 4-4z"/></svg>
+                <h2 class="secret-title">10th Education</h2>
+                <p class="secret-label">Secondary Examination</p>
+              </div>
+              <div class="flip-card-back">
+                <h2 class="secret-title">10th Education</h2>
+                <p class="secret-bio"><strong>School:</strong> Patna Collegiate School</p>
+                <p class="secret-bio"><strong>Qualification:</strong> Secondary Examination (Class 10)</p>
+                <p class="secret-bio"><strong>Passing Year:</strong> 2024</p>
+                <p class="secret-bio"><strong>Result:</strong> First Division</p>
+                <p class="secret-closing">Early academic foundation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <div class="mobile-only">
+      <div class="grid grid-2">
+        <article class="card">
+          <img src="assets/logos/audisankara-logo.png" alt="Audisankara College of Engineering and Technology logo" class="edu-logo" loading="lazy">
+          <p class="card-tag">Currently Pursuing</p>
+          <h3>Diploma (Polytechnic) &mdash; Computer Engineering</h3>
+          <p class="card-meta">Audisankara College of Engineering and Technology (Autonomous)</p>
+          <p class="card-desc">Branch: CME (Computer Engineering)</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -181,9 +309,37 @@
       <article class="card project-card">
         <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l-3 3 3 3M15 9l3 3-3 3"/></svg>
         <h3>Funny Calculator</h3>
-        <p class="card-desc">Calculator web app published as a live demo.</p>
+        <p class="card-desc">Calculator web app published as a live demo.</p>rticle class="card project-card">
+        
         <div class="card-actions">
           <a class="btn btn-outline btn-sm" href="https://kaifali68791-creator.github.io/funny-calculator/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l-3 3 3 3M15 9l3 3-3 3"/></svg>
+        <h3>Slingshot – Friends Edition</h3>
+        <p class="card-desc">An interactive slingshot physics-based game featuring 20 custom-designed levels. Aim, launch and destroy targets while progressing through challenging levels. Built for both desktop and mobile devices.</p>
+        <div class="card-actions">
+          <a class="btn btn-outline btn-sm" href="https://kaifali68791-creator.github.io/slingshot/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l-3 3 3 3M15 9l3 3-3 3"/></svg>
+        <h3>Apex Velocity</h3>
+        <p class="card-desc">Apex Velocity is a browser-based 3D car racing game featuring immersive environments and detailed driving gameplay. Take control of various cars across different tracks with smooth, responsive controls. Experience realistic vehicle handling and an engaging racing adventure built entirely for the web.</p>
+        <div class="card-actions">
+          <a class="btn btn-outline btn-sm" href="https://apexvelocitykaif.ai.studio/" target="_blank" rel="noopener noreferrer">Play Game</a>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l-3 3 3 3M15 9l3 3-3 3"/></svg>
+        <h3>New portfolio website</h3>
+        <p class="card-desc">My latest personal portfolio where you can explore my introduction, projects, web development work, and my journey as a Computer Engineering student.</p>
+        <div class="card-actions">
+          <a class="btn btn-outline btn-sm" href="https://faik-devloper.github.io/kaif-new-portfolio/" target="_blank" rel="noopener noreferrer">Visit Website</a>
         </div>
       </article>
 
@@ -213,6 +369,11 @@
       <figure class="card cert-item">
         <img src="assets/certificates/certificate-3.jpg" alt="Provisional Certificate issued by the Bihar School Examination Board, Patna for the Annual Secondary School Examination 2024, placing the candidate in First Division." loading="lazy">
         <figcaption>BSEB Provisional Certificate, Secondary School Examination 2024 &mdash; First Division</figcaption>
+      </figure>
+
+      <figure class="card cert-item">
+        <img src="WhatsApp Image 2026-12-02 at 7.02.06 PM.jpeg" alt="Certificate of Participation &ndash; Internal Hackathon for SIH 2026, Audisankara College of Engineering &amp; Technology, awarded to Kaif Ali" loading="lazy">
+        <figcaption>Certificate of Participation &ndash; Internal Hackathon for SIH 2026, Audisankara College of Engineering &amp; Technology</figcaption>
       </figure>
     </div>
   </div>

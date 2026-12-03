@@ -35,13 +35,17 @@
 
       var maxTilt = 5;   /* degrees */
       var backgroundColor = getComputedStyle(card).getPropertyValue("background-color");
+      var rect = null;
 
-      var rafId = null;
+      card.addEventListener("mouseenter", function () {
+        var r = card.getBoundingClientRect();
+        rect = { left: r.left, top: r.top, width: r.width, height: r.height };
+      });
+
       card.addEventListener("mousemove", function (e) {
-        if (rafId) return;
+        if (!rect || rafId) return;
         rafId = requestAnimationFrame(function () {
           rafId = null;
-          var rect = card.getBoundingClientRect();
           var cx = rect.left + rect.width / 2;
           var cy = rect.top + rect.height / 2;
           var dx = e.clientX - cx;
@@ -94,7 +98,7 @@
     });
   }
 
-  var heroPhoto = document.querySelector(".hero-photo");
+  var heroPhoto = document.querySelector(".hero-photo-cutout img");
   if (heroPhoto) {
     heroPhoto.classList.add("reveal-scale");
     heroPhoto.style.transitionDelay = "140ms";
@@ -249,6 +253,28 @@
   if (toTop) {
     toTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Hero photo shine follows cursor (rAF-throttled) ---------- */
+  var shineEl = document.querySelector(".photo-shine");
+  var photoWrap = document.querySelector(".hero-photo-cutout");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hoverOk = window.matchMedia("(hover: hover)").matches;
+  if (shineEl && photoWrap && hoverOk && !reducedMotion) {
+    var shineRaf = null;
+    photoWrap.addEventListener("mousemove", function (e) {
+      if (shineRaf) return;
+      shineRaf = requestAnimationFrame(function () {
+        shineRaf = null;
+        var rect = photoWrap.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        shineEl.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%)";
+      });
+    });
+    photoWrap.addEventListener("mouseleave", function () {
+      shineEl.style.transform = "translate(-100%,-100%)";
     });
   }
 })();
